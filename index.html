@@ -3,24 +3,83 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Muvean</title>
+<title>Muvean | Yayıncılar İzliyor</title>
+<meta name="description" content="Kick yayıncılarının YouTube videolarına verdiği tepkiler. RRaenee, Eray, Ebonivon ve Pqueen izliyor.">
+<meta name="theme-color" content="#0b0b0b">
+<meta property="og:title" content="Muvean | Yayıncılar İzliyor">
+<meta property="og:description" content="Kick yayıncılarının YouTube videolarına verdiği tepkiler.">
+<meta property="og:image" content="https://muvean.github.io/mirket.png">
+<link rel="icon" href="mirket.png">
 <style>
-  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0f0f12;color:#eee;line-height:1.6}
-  main{max-width:720px;margin:0 auto;padding:56px 24px}
-  h1{font-size:40px;margin:0 0 8px}
-  a{color:#ff5a5f}
-  .muted{color:#aaa}
+@font-face{font-family:Anton;src:url(Anton-Regular.ttf);font-display:swap}
+@font-face{font-family:Archivo;src:url(ArchivoBlack-Regular.ttf);font-display:swap}
+*{box-sizing:border-box}
+:root{--kirmizi:#e10600;--zemin:#0b0b0b;--kart:#151515;--cizgi:#2b2b2b;--soluk:#a8a8a8}
+body{margin:0;min-height:100vh;color:#fff;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:repeating-linear-gradient(72deg,transparent 0 190px,#1c0706 190px 222px) fixed,var(--zemin)}
+.sayfa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px) minmax(0,1fr);gap:48px;padding:56px 32px 40px;max-width:1500px;margin:auto}
+.mirket{position:sticky;top:calc(50vh - min(17vw,250px));justify-self:end;align-self:start;width:min(34vw,500px);height:auto;aspect-ratio:1;clip-path:circle(43.4%)}
+h1{font:400 clamp(72px,9vw,112px)/1 Anton,Impact,sans-serif;margin:0;text-align:center}
+.serit{display:table;margin:14px auto 28px;background:var(--kirmizi);padding:7px 16px;font:400 17px/1.3 Archivo,system-ui,sans-serif}
+.video{border:1px solid var(--cizgi);background:var(--kart);margin-bottom:14px}
+.video iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+.video p{margin:0;padding:12px 16px;font-weight:600}
+a{color:inherit;text-decoration:none}
+.dugme{display:flex;align-items:center;gap:14px;min-height:62px;padding:12px 18px;margin-bottom:12px;background:var(--kart);border:1px solid var(--cizgi);font-weight:600;transition:border-color .15s,background .15s}
+.dugme svg{width:24px;height:24px;flex:none;fill:var(--kirmizi)}
+.dugme span{flex:1}
+.dugme::after{content:"↗";color:var(--soluk)}
+.dugme:hover{border-color:var(--kirmizi);background:#1d1111}
+.ana{background:var(--kirmizi);border-color:var(--kirmizi)}
+.ana svg{fill:#fff}.ana::after{color:#fff}.ana:hover{background:#b90500}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+h2{font:400 26px/1.2 Anton,Impact,sans-serif;margin:28px 0 14px}
+.yayincilar{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.yayincilar .dugme{margin:0}
+footer{margin-top:28px;color:var(--soluk);font-size:13.5px}
+footer p{margin:0 0 10px}footer a{color:#fff;text-decoration:underline}
+@media(max-width:900px){.sayfa{display:block;max-width:500px;padding:28px 18px 32px}
+  .mirket{display:block;position:static;width:210px;margin:0 auto 4px}h1{font-size:76px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<main>
-  <h1>Muvean</h1>
-  <p class="muted">Yayıncı tepki videoları kanalı</p>
-  <p>Muvean, Kick yayıncılarının izin verilen canlı yayın kesitlerinden hazırlanan tepki videolarını
-     YouTube kanalımızda yayınlayan bir projedir. Bu sitedeki uygulama yalnızca kanal sahibinin kendi
-     YouTube kanalına video yüklemesi ve kanalını yönetmesi için kullanılır.</p>
-  <p>▶️ YouTube kanalı: <a href="https://www.youtube.com/channel/UCLNSp1f8IKVT8eSW-6PrM0g">Muvean</a></p>
-  <p><a href="gizlilik.html">Gizlilik Politikası / Privacy Policy</a></p>
-</main>
+<div class="sayfa">
+  <img class="mirket" src="mirket.png" width="900" height="900" alt="Muvean maskotu: kulaklıklı mirket">
+  <main>
+    <h1>MUVEAN</h1>
+    <div class="serit">YAYINCILAR İZLİYOR</div>
+
+    <div class="video">
+      <iframe src="https://www.youtube.com/embed/videoseries?list=UULFLNSp1f8IKVT8eSW-6PrM0g" title="Muvean son video"
+        allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <p>Son video</p>
+    </div>
+
+    <a class="dugme ana" href="https://www.youtube.com/@muvean?sub_confirmation=1">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15.4V8.6l5.9 3.4Z"/></svg>
+      <span>YouTube'da abone ol</span></a>
+
+    <h2>Kim izliyor?</h2>
+    <div class="yayincilar">
+      <a class="dugme" href="https://www.youtube.com/playlist?list=PLDxQGxZgkP84"><span>RRaenee</span></a>
+      <a class="dugme" href="https://www.youtube.com/playlist?list=PLPeeC4fn6OYc"><span>Eray</span></a>
+      <a class="dugme" href="https://www.youtube.com/playlist?list=PLOBCUsKlmIhY"><span>Ebonivon</span></a>
+      <a class="dugme" href="https://www.youtube.com/playlist?list=PLUWytii9xU2s"><span>Pqueen</span></a>
+    </div>
+    <a class="dugme" href="https://www.youtube.com/playlist?list=PLO-qZyptgD_c">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v2.6H3zm0 5.7h11v2.6H3zm0 5.7h11V19H3zm13.5-5.2 5.5 3.9-5.5 3.9z"/></svg>
+      <span>Tüm tepkiler</span></a>
+    <a class="dugme" href="https://www.youtube.com/@muvean/about">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2zm2.6 2.4L12 12.9l7.4-5.5z"/></svg>
+      <span>İletişim ve iş birliği</span></a>
+
+    <footer>
+      <p>Muvean bağımsız bir fan kanalıdır. Videolardaki haklar ilgili sahiplerine aittir.</p>
+      <p>Bu sitedeki uygulama yalnızca kanal sahibinin kendi YouTube kanalına video yüklemesi ve kanalını yönetmesi için kullanılır.
+         <a href="gizlilik.html">Gizlilik Politikası / Privacy Policy</a></p>
+    </footer>
+  </main>
+</div>
 </body>
 </html>
