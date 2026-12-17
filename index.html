@@ -226,7 +226,13 @@ html.sabit .gecis{display:none}
 .bos::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-50%;background:linear-gradient(90deg,transparent,rgba(225,6,0,.18),transparent);animation:tara 3.2s ease-in-out infinite;animation-delay:var(--d)}
 @keyframes tara{to{left:110%}}
 .bos:hover{color:#fff}.bos:hover::before{border-color:var(--k)}
-.araclar{display:flex;flex-wrap:wrap;gap:14px;margin-top:20px}
+.arac-kayan{margin-top:20px;overflow:hidden;border-top:1px solid var(--c);border-bottom:1px solid var(--c);padding:22px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.arac-ic{display:flex;gap:56px;width:max-content;animation:kayan 28s linear infinite}
+.arac-kayan:hover .arac-ic{animation-play-state:paused}
+.arac-ic span{font:400 clamp(30px,4.4vw,54px)/1 Anton,Impact,sans-serif;letter-spacing:1px;color:#fff;white-space:nowrap;transition:color .2s}
+.arac-ic span:nth-child(even){color:transparent;-webkit-text-stroke:1.5px #fff}
+.arac-ic span:hover{color:var(--k);-webkit-text-stroke:0}
+@keyframes kayan{to{transform:translateX(-50%)}}
 .arac{display:flex;align-items:center;gap:12px;padding:14px 20px;background:var(--kart);border:1px solid var(--c)}
 .arac b{font:400 26px/1 Anton,Impact,sans-serif;letter-spacing:.5px}
 .arac span{color:var(--s);font-size:14px}
@@ -415,10 +421,9 @@ html.sabit .g,html.sabit .fkart{opacity:1;transform:none}
     <a class="bos g" style="--d:.5s" href="mailto:wustyofficial@gmail.com">SPONSOR</a>
     <a class="bos g" style="--d:1s" href="mailto:wustyofficial@gmail.com">SPONSOR</a>
   </div>
-  <div class="etiket g" style="margin-top:48px">Kullandığımız araçlar</div>
-  <div class="araclar">
-    <div class="arac g"><b>vidIQ</b></div>
-    <div class="arac g"><b>Claude</b></div>
+  <div class="etiket g" style="margin-top:48px">Kullandığımız teknolojiler</div>
+  <div class="arac-kayan g" aria-label="vidIQ, Claude, Google Gemini, Cloudflare, GitHub, Python, FFmpeg, OpenCV">
+    <div class="arac-ic" id="aracIc"></div>
   </div>
 </section>
 
@@ -625,6 +630,10 @@ if (!DOKUNMA && !SABIT) {
     vic.style.transform = `rotateY(${(x - .5) * 10}deg) rotateX(${(.5 - y) * 8}deg)`; vic.style.setProperty("--mx", x * 100 + "%"); vic.style.setProperty("--my", y * 100 + "%"); });
   vt.addEventListener("pointerleave", () => vic.style.transform = "");
 }
+
+// ---------- 8. kullandığımız teknolojiler (kayan şerit) ----------
+const ARAC = ["vidIQ", "Claude", "Google Gemini", "Cloudflare", "GitHub", "Python", "FFmpeg", "OpenCV"];
+$("#aracIc").innerHTML = [...ARAC, ...ARAC].map((a, i) => `<span${i >= ARAC.length ? ' aria-hidden="true"' : ""}>${a}</span>`).join("");
 
 // ---------- 9. final: 3D kart çarkı ----------
 const yy = VERI.yayincilar, rk = Object.fromEntries(VERI.rakamlar.map(([n, t]) => [t, n]));
